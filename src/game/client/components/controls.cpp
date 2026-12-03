@@ -1,8 +1,6 @@
 /* (c) Magnus Auvinen. See licence.txt in the root of the distribution for more information. */
 /* If you are missing that file, acquire a complete release at teeworlds.com.                */
 #include "controls.h"
-#include "game/client/fluffytw/f_config.h"
-#include "game/client/fluffytw/f_helper.h"
 
 #include <base/dbg.h>
 #include <base/mem.h>
@@ -317,8 +315,6 @@ int CControls::SnapInput(int *pData)
 		if(!m_aInputDirectionLeft[g_Config.m_ClDummy] && m_aInputDirectionRight[g_Config.m_ClDummy])
 			m_aInputData[g_Config.m_ClDummy].m_Direction = 1;
 		// MemorialClient module: feature switches default to OFF.
-		if(fHelper && fConfig)
-			fHelper->m_pBots->Run();
 
 		// dummy copy moves
 		if(g_Config.m_ClDummyCopyMoves)

@@ -2,8 +2,6 @@
 /* If you are missing that file, acquire a complete release at teeworlds.com.                */
 
 #include "players.h"
-#include "game/client/fluffytw/f_config.h"
-#include "game/client/fluffytw/f_helper.h"
 
 #include <base/color.h>
 #include <base/dbg.h>
@@ -591,8 +589,6 @@ void CPlayers::RenderPlayer(
 	const bool Paused = GameClient()->IsWorldPaused() || GameClient()->IsDemoPlaybackPaused();
 	bool Local = GameClient()->m_Snap.m_LocalClientId == ClientId;
 	bool OtherTeam = GameClient()->IsOtherTeam(ClientId);
-	if(Local && fHelper && fConfig)
-		fHelper->m_pVisuals->Run(ClientId, 0.0f, Position);
 	float Alpha = (OtherTeam || ClientId < 0) ? g_Config.m_ClShowOthersAlpha / 100.0f : 1.0f;
 	if(ClientId == -2) // ghost
 		Alpha = g_Config.m_ClRaceGhostAlpha / 100.0f;

@@ -2,8 +2,6 @@
 /* If you are missing that file, acquire a complete release at teeworlds.com.                */
 
 #include "gameclient.h"
-#include "fluffytw/f_config.h"
-#include "fluffytw/f_helper.h"
 
 #include <memory>
 
@@ -91,8 +89,6 @@
 
 using namespace std::chrono_literals;
 
-std::unique_ptr<FHelper> fHelper;
-std::unique_ptr<FConfig> fConfig;
 
 const char *CGameClient::Version() const { return GAME_VERSION; }
 const char *CGameClient::NetVersion() const { return GAME_NETVERSION; }
@@ -125,8 +121,6 @@ void CGameClient::OnConsoleInit()
 #endif
 	m_pHttp = Kernel()->RequestInterface<IHttp>();
 	m_pMap = CreateMap();
-	fConfig = std::make_unique<FConfig>();
-	fHelper = std::make_unique<FHelper>(this);
 
 	// make a list of all the systems, make sure to add them in the correct render order
 	m_vpAll.insert(m_vpAll.end(), {&m_Skins,
@@ -208,7 +202,6 @@ void CGameClient::OnConsoleInit()
 	Console()->Register("tune", "s[tuning] ?f[value]", CFGFLAG_GAME, ConTuneParam, this, "Tune variable to value");
 	Console()->Register("tune_zone", "i[zone] s[tuning] f[value]", CFGFLAG_GAME, ConTuneZone, this, "Tune in zone a variable to value");
 	Console()->Register("mapbug", "s[mapbug]", CFGFLAG_GAME, ConMapbug, this, "Enable map compatibility mode using the specified bug (example: grenade-doubleexplosion@ddnet.tw)");
-	fConfig->RegisterCommands(Console());
 
 	for(auto &pComponent : m_vpAll)
 		pComponent->OnInterfacesInit(this);
